@@ -1,0 +1,8 @@
+numpy>=2.0
+sounddevice>=0.5
+soundfile>=0.13
+obsws-python>=1.8
+# only for make_shortcuts.py
+pywin32>=306
+# only for make_icon.py
+pillow>=10.1

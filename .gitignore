@@ -1,0 +1,8 @@
+# Personal settings: your sound file paths, OBS connection details, button layout
+soundboard.json
+
+# Shortcuts contain absolute paths for one PC; make_shortcuts.py recreates them
+*.lnk
+
+__pycache__/
+*.pyc
