@@ -9,6 +9,7 @@ soundboard.json next to this script.
 import json
 import logging
 import os
+import sys
 import threading
 import tkinter as tk
 from tkinter import filedialog, simpledialog, messagebox
@@ -20,10 +21,17 @@ import sounddevice as sd
 import soundfile as sf
 from obsws_python.error import OBSSDKRequestError
 
+__version__ = "1.0.0"
+
 COLS, ROWS = 5, 9
 OBS_ROWS = 2
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "soundboard.json")
-ICON_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "soundboard.ico")
+FROZEN = getattr(sys, "frozen", False)  # running as the packaged Soundboard.exe
+# Settings live next to the script, or next to Soundboard.exe when packaged;
+# bundled files (the icon) are unpacked to sys._MEIPASS.
+APP_DIR = os.path.dirname(sys.executable if FROZEN else os.path.abspath(__file__))
+RESOURCE_DIR = getattr(sys, "_MEIPASS", APP_DIR)
+CONFIG_PATH = os.path.join(APP_DIR, "soundboard.json")
+ICON_PATH = os.path.join(RESOURCE_DIR, "soundboard.ico")
 # Windows taskbar identity; shortcuts made by make_shortcuts.py carry the same ID
 APP_ID = "Soundboard.App"
 DEFAULT_DEVICE = "System default"
@@ -204,7 +212,7 @@ class OBS:
 class Soundboard(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Soundboard")
+        self.title(f"Soundboard {__version__}")
         # One size up for everything without an explicit font (labels, fields, dialogs)
         for name in ("TkDefaultFont", "TkTextFont", "TkMenuFont", "TkCaptionFont",
                      "TkSmallCaptionFont", "TkHeadingFont"):
@@ -786,9 +794,11 @@ class Soundboard(tk.Tk):
 
 if __name__ == "__main__":
     try:
-        # Show our own icon on the taskbar instead of Python's.
-        import ctypes
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_ID)
+        # Show our own icon on the taskbar instead of Python's. Soundboard.exe
+        # already has its own icon and taskbar identity, so it skips this.
+        if not FROZEN:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_ID)
     except Exception:
         pass
     app = Soundboard()

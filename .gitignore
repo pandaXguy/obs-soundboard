@@ -4,5 +4,9 @@ soundboard.json
 # Shortcuts contain absolute paths for one PC; make_shortcuts.py recreates them
 *.lnk
 
+# PyInstaller output (build_exe.ps1)
+build/
+dist/
+
 __pycache__/
 *.pyc

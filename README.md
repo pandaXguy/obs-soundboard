@@ -18,13 +18,30 @@ buttons that control media sources in OBS Studio.
 - Resizable window; labels wrap to fit.
 - Several sounds can play at once; **■ Stop sounds** or Esc stops them all.
 
-## Requirements
+## Download (no Python needed)
+
+1. Go to the [latest release](https://github.com/pandaXguy/obs-soundboard/releases/latest) and
+   download `OBS-Soundboard-v…-windows.zip`.
+2. Unzip it anywhere you like, for example `C:\Soundboard`. Keep the `_internal` folder next to
+   `Soundboard.exe`.
+3. Double-click `Soundboard.exe`. Pin it to the taskbar or Start if you like.
+
+Windows may show "Windows protected your PC" the first time, because the app isn't signed.
+Click **More info → Run anyway**.
+
+Your buttons and settings are saved in `soundboard.json` next to `Soundboard.exe`. To update,
+unzip the new version over the old one; your settings file is kept.
+
+OBS Studio 28+ is needed for the OBS buttons (the WebSocket server is built in).
+
+## Run from source
+
+### Requirements
 
 - Windows 10 or 11
 - Python 3.10 or newer (from [python.org](https://www.python.org/downloads/), with tkinter)
-- OBS Studio 28+ for the OBS buttons (the WebSocket server is built in)
 
-## Setup
+### Setup
 
 ```bash
 pip install -r requirements.txt
@@ -70,8 +87,18 @@ scene you're showing for viewers to see it.
 
 ## Your settings
 
-Buttons and settings are saved to `soundboard.json` next to the script. It is in
+Buttons and settings are saved to `soundboard.json` next to the script (or next to
+`Soundboard.exe`). It is in
 `.gitignore` because it holds your file paths and OBS connection details.
+
+### Building the .exe
+
+```bash
+pip install pyinstaller
+powershell -ExecutionPolicy Bypass -File build_exe.ps1
+```
+
+This creates `dist\Soundboard\Soundboard.exe` and the release zip in `dist\`.
 
 ## Icon
 
