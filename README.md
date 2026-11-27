@@ -77,3 +77,7 @@ Buttons and settings are saved to `soundboard.json` next to the script. It is in
 
 `soundboard.ico` is drawn by `make_icon.py`; edit the colors or layout there and run it
 to regenerate the icon.
+
+## License
+
+[MIT](LICENSE)
